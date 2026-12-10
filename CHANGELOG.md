@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.13](https://github.com/zone-eu/wild-plugins/compare/v1.0.12...v1.0.13) (2026-12-10)
+
+
+### Bug Fixes
+
+* bump deps ([#29](https://github.com/zone-eu/wild-plugins/issues/29)) ([e4547c0](https://github.com/zone-eu/wild-plugins/commit/e4547c02f05aaf1a3fdb31598ac5c86c27214ffe))
+
 ## [1.0.12](https://github.com/zone-eu/wild-plugins/compare/v1.0.11...v1.0.12) (2026-10-26)
 
 

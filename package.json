@@ -1,7 +1,7 @@
 {
   "name": "@zone-eu/wild-plugins",
   "private": false,
-  "version": "1.0.12",
+  "version": "1.0.13",
   "description": "Plugins Handler for Wildduck and Zone-MTA",
   "keywords": [
     "wildduck",
