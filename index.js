@@ -517,7 +517,7 @@ class PluginHandler {
       /** @type {Array<boolean | string>} */
       const enabledContexts = Array.isArray(enabled) ? enabled : [enabled];
 
-      // Only load plugins with correct context. If context is not set then default to "main"
+      // Only load plugins with correct context. true means every context, any other non-string value "receiver"
       const allowedContext = enabledContexts.map((context) => {
         if (context === true) {
           return "*";
