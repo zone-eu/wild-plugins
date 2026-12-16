@@ -31,14 +31,14 @@
   },
   "devDependencies": {
     "@types/libmime": "5.3.0",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@types/nodemailer": "8.0.2",
     "@types/npmlog": "7.0.0",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "eslint-config-nodemailer": "1.2.0",
     "eslint-config-prettier": "10.2.0",
-    "ioredis": "6.1.1",
-    "mongodb": "7.10.0",
+    "ioredis": "6.2.0",
+    "mongodb": "7.10.1",
     "typescript": "7.0.2"
   },
   "dependencies": {
@@ -47,7 +47,7 @@
     "gelf": "2.0.1",
     "libmime": "5.6.5",
     "msgpack-js": "0.3.0",
-    "nodemailer": "10.6.6",
+    "nodemailer": "10.6.7",
     "npmlog": "7.0.1",
     "punycode.js": "2.3.1"
   },
