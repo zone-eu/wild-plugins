@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.14](https://github.com/zone-eu/wild-plugins/compare/v1.0.13...v1.0.14) (2026-12-16)
+
+
+### Bug Fixes
+
+* bump deps ([#32](https://github.com/zone-eu/wild-plugins/issues/32)) ([abe00c1](https://github.com/zone-eu/wild-plugins/commit/abe00c18f5c2d43e8d2907e9b58e159c4ec0ee5f))
+* **docs:** describe how enabled selects the contexts a plugin loads in ([#31](https://github.com/zone-eu/wild-plugins/issues/31)) ([d354ae9](https://github.com/zone-eu/wild-plugins/commit/d354ae9584ebc86bca7977c86b0b369e80366505))
+
 ## [1.0.13](https://github.com/zone-eu/wild-plugins/compare/v1.0.12...v1.0.13) (2026-12-10)
 
 
