@@ -195,6 +195,7 @@ export interface PluginDefinition {
 }
 
 export type ApiCallback = (...args: unknown[]) => unknown;
+export type ReadinessHandler = (name: string, ready: boolean, reason?: string) => void;
 export type ApiRouteRegistrar = (
   path: string,
   ...handlers: ApiCallback[]
@@ -251,7 +252,9 @@ export interface PluginHandlerContext {
   plugins: PluginDefinition[];
   gelf: GelfEmitter;
   apiServer?: ApiServer;
+  readiness?: ReadinessHandler;
   addHook(title: string | undefined, name: string, action: HookAction): void;
+  setReady(name: string, ready: boolean, reason?: string): void;
   remotelog(id: unknown, seq: unknown, action: string, data?: AnyRecord): void;
   loggelf(message: string | GelfMessage): void;
 }

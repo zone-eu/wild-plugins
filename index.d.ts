@@ -27,6 +27,7 @@ import type {
   PluginDatabase,
   PluginQueue,
   PluginsConfig,
+  ReadinessHandler,
 } from "./types";
 import type { Readable, Writable } from "node:stream";
 
@@ -46,6 +47,7 @@ declare class PluginInstance implements PluginInstanceContext {
   addAnalyzerHook(eventHandler: AnalyzerEventHandler): void;
   addAPI(method: string, path: string, callback: ApiCallback): void;
   getQueue(): PluginQueue | false;
+  setReady(name: string, ready: boolean, reason?: string): void;
   validateAddress(headers: Headers, key: string): ValidatedAddressList;
   drop(
     envelope: Envelope | string,
@@ -90,6 +92,7 @@ declare class PluginHandler {
   plugins: PluginDefinition[];
   gelf: GelfEmitter;
   apiServer?: ApiServer;
+  readiness?: ReadinessHandler;
   load(done: DoneCallback): NodeJS.Immediate | void;
   preparePlugins(pluginData?: PluginsConfig): PluginDefinition[];
   addHook(title: string | undefined, name: string, action: HookAction): void;
@@ -102,6 +105,7 @@ declare class PluginHandler {
   loggelf(message: string | GelfMessage): void;
   remotelog(id: unknown, seq: unknown, action: string, data?: AnyRecord): void;
   addAPIEndpoint(name: string, method: string, path: string, callback: ApiCallback): void;
+  setReady(name: string, ready: boolean, reason?: string): void;
 }
 
 export = PluginHandler;

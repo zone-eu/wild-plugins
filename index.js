@@ -153,6 +153,18 @@ class PluginInstance {
   }
 
   /**
+   * Reports whether a part of the plugin, named by `name`, can do its work.
+   * The host decides what that means, for example a readiness endpoint.
+   * @param {string} name
+   * @param {boolean} ready
+   * @param {string} [reason]
+   * @returns {void}
+   */
+  setReady(name, ready, reason) {
+    this.manager.setReady(name, ready, reason);
+  }
+
+  /**
    * @param {Headers} headers
    * @param {string} key
    * @returns {ValidatedAddressList}
@@ -345,6 +357,10 @@ class PluginHandler {
 
     /** @type {import("./types").ApiServer | undefined} */
     this.apiServer = undefined;
+
+    // set by the host to receive setReady() calls; without it they are ignored
+    /** @type {import("./types").ReadinessHandler | undefined} */
+    this.readiness = undefined;
 
     this.gelf =
       this.options.log && this.options.log.gelf && this.options.log.gelf.enabled
@@ -850,6 +866,18 @@ class PluginHandler {
     }
 
     this.runHooks("log:entry", [entry], () => false);
+  }
+
+  /**
+   * @param {string} name
+   * @param {boolean} ready
+   * @param {string} [reason]
+   * @returns {void}
+   */
+  setReady(name, ready, reason) {
+    if (typeof this.readiness === "function") {
+      this.readiness(name, !!ready, reason);
+    }
   }
 
   /**

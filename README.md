@@ -25,6 +25,16 @@ plugins: {
 }
 ```
 
+## Readiness
+
+A plugin reports whether a part of it can do its work with `app.setReady(name, ready, reason)`. The host decides what to do with it: it sets `handler.readiness` to a function that receives each call, and without one the calls are ignored. Use a name unique to the plugin, and report it again whenever the state changes. Reporting is optional: a plugin that never reports is simply left out.
+
+```js
+app.setReady('example-backend', false, 'backend unreachable');
+// later
+app.setReady('example-backend', true);
+```
+
 ## License
 
 Wild-Plugins is licensed under the [European Union Public License 1.2](https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12) or later.
